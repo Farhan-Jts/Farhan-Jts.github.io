@@ -2,716 +2,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#020604">
-
-    <title>FARHAN | Cyber Security Specialist</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #020604;
-            color: white;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background-image:
-                linear-gradient(rgba(0,255,173,.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,255,173,.025) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-        }
-
-        /* LOADING SCREEN */
-
-        #loader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(circle, rgba(0,255,173,.09), transparent 55%),
-                #020604;
-            transition: opacity .7s ease, visibility .7s ease;
-        }
-
-        #loader.hide {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .loader-content {
-            width: 100%;
-            max-width: 420px;
-            padding: 25px;
-            text-align: center;
-        }
-
-        .hud {
-            width: 205px;
-            height: 205px;
-            position: relative;
-            margin: 0 auto 25px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hud-ring {
-            position: absolute;
-            border-radius: 50%;
-            border: 3px solid transparent;
-        }
-
-        .ring1 {
-            inset: 0;
-            border-top-color: #00ffad;
-            border-bottom-color: #00ffad;
-            animation: rotate 2s linear infinite;
-            box-shadow: 0 0 20px rgba(0,255,173,.2);
-        }
-
-        .ring2 {
-            inset: 15px;
-            border-left-color: #00ffad;
-            border-right-color: #00ffad;
-            animation: rotateReverse 3s linear infinite;
-        }
-
-        .ring3 {
-            inset: 30px;
-            border-top-color: #00ffad;
-            border-bottom-color: #00ffad;
-            animation: rotate 4s linear infinite;
-        }
-
-        .shield {
-            font-size: 75px;
-            color: #00ffad;
-            text-shadow: 0 0 30px #00ffad;
-            animation: shieldGlow 1.5s infinite alternate;
-        }
-
-        .loader-name {
-            font-size: 48px;
-            font-weight: 900;
-            letter-spacing: 7px;
-            margin-bottom: 8px;
-            text-shadow: 0 0 20px rgba(0,255,173,.4);
-        }
-
-        .loader-title {
-            color: #00ffad;
-            font-size: 16px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 30px;
-        }
-
-        .loading-text {
-            color: #00ffad;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .progress-box {
-            height: 15px;
-            padding: 2px;
-            border: 1px solid #00ffad;
-            border-radius: 20px;
-            box-shadow: 0 0 15px rgba(0,255,173,.2);
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            width: 0;
-            height: 100%;
-            border-radius: 20px;
-            background: linear-gradient(
-                90deg,
-                #008f70,
-                #00ffad,
-                #baffea
-            );
-            animation: progress 3s linear forwards;
-        }
-
-        .loader-message {
-            color: #8a9b93;
-            font-size: 12px;
-            margin-top: 20px;
-            letter-spacing: 1px;
-        }
-
-        /* MAIN WEBSITE */
-
-        .container {
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px 15px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity .8s ease, transform .8s ease;
-        }
-
-        .container.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .card {
-            width: 100%;
-            max-width: 780px;
-            text-align: center;
-            padding: 50px 35px;
-            border-radius: 28px;
-            background: rgba(5,13,9,.86);
-            border: 1px solid rgba(0,255,173,.35);
-            box-shadow:
-                0 0 60px rgba(0,255,173,.08),
-                inset 0 0 35px rgba(0,255,173,.025);
-            backdrop-filter: blur(20px);
-        }
-
-        /* PROFILE */
-
-        .profile-wrapper {
-            width: 155px;
-            height: 155px;
-            padding: 5px;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            background: linear-gradient(
-                135deg,
-                #00ffad,
-                #008f70,
-                #00ffad
-            );
-            box-shadow:
-                0 0 25px rgba(0,255,173,.4),
-                0 0 60px rgba(0,255,173,.12);
-            animation: profileGlow 3s infinite alternate;
-        }
-
-        .profile {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #04100a;
-            display: block;
-        }
-
-        h1 {
-            font-size: clamp(40px, 8vw, 65px);
-            font-weight: 900;
-            letter-spacing: 6px;
-            margin-bottom: 8px;
-        }
-
-        .title {
-            color: #00ffad;
-            font-size: 21px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 20px;
-        }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 18px;
-            border: 1px solid rgba(0,255,173,.45);
-            border-radius: 30px;
-            background: rgba(0,255,173,.05);
-            color: #dce6e1;
-            font-size: 13px;
-            margin-bottom: 25px;
-        }
-
-        .dot {
-            width: 9px;
-            height: 9px;
-            background: #00ffad;
-            border-radius: 50%;
-            box-shadow: 0 0 12px #00ffad;
-            animation: pulse 1.5s infinite;
-        }
-
-        .bio {
-            max-width: 570px;
-            margin: 0 auto 35px;
-            color: #b4c1ba;
-            font-size: 16px;
-            line-height: 1.8;
-        }
-
-        /* CONTACT HEADING */
-
-        .contact-heading {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-            color: #00ffad;
-            font-size: 17px;
-            font-weight: bold;
-            letter-spacing: 4px;
-        }
-
-        .contact-heading::before,
-        .contact-heading::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: linear-gradient(90deg, transparent, #00ffad);
-        }
-
-        .contact-heading::after {
-            transform: rotate(180deg);
-        }
-
-        /* CONTACT BUTTONS */
-
-        .contacts {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 15px;
-            max-width: 540px;
-            margin: 0 auto;
-        }
-
-        .contact {
-            min-height: 70px;
-            padding: 12px;
-            border-radius: 16px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-            background: rgba(255,255,255,.025);
-            border: 2px solid var(--accent);
-            box-shadow: 0 0 12px var(--glow);
-            transition: .3s ease;
-        }
-
-        .contact svg {
-            width: 29px;
-            height: 29px;
-            flex-shrink: 0;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .contact:hover {
-            transform: translateY(-5px) scale(1.02);
-            background: var(--glow);
-            box-shadow:
-                0 0 20px var(--accent),
-                0 0 35px var(--glow);
-        }
-
-        /* INDIVIDUAL CONTACT COLORS */
-
-        .whatsapp {
-            --accent: #00ff72;
-            --glow: rgba(0,255,114,.15);
-            color: #00ff72;
-        }
-
-        .instagram {
-            --accent: #ff45bd;
-            --glow: rgba(255,69,189,.15);
-            color: #ff69c7;
-        }
-
-        .facebook {
-            --accent: #168bff;
-            --glow: rgba(22,139,255,.15);
-            color: #369cff;
-        }
-
-        .telegram {
-            --accent: #00c9ee;
-            --glow: rgba(0,201,238,.15);
-            color: #00d9ff;
-        }
-
-        /* EMAIL RED COLOR */
-
-        .email {
-            --accent: #ff3030;
-            --glow: rgba(255,48,48,.18);
-            color: #ff4545;
-            grid-column: 1 / -1;
-            width: calc(50% - 8px);
-            justify-self: center;
-        }
-
-        footer {
-            margin-top: 32px;
-            color: #819188;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-        /* ANIMATIONS */
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes rotateReverse {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
-
-        @keyframes progress {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
-
-        @keyframes shieldGlow {
-            from {
-                text-shadow: 0 0 10px #00ffad;
-                opacity: .7;
-            }
-            to {
-                text-shadow: 0 0 35px #00ffad;
-                opacity: 1;
-            }
-        }
-
-        @keyframes profileGlow {
-            from {
-                box-shadow: 0 0 20px rgba(0,255,173,.25);
-            }
-            to {
-                box-shadow:
-                    0 0 35px rgba(0,255,173,.5),
-                    0 0 70px rgba(0,255,173,.12);
-            }
-        }
-
-        @keyframes pulse {
-            0%,100% { opacity: 1; }
-            50% { opacity: .35; }
-        }
-
-        /* MOBILE RESPONSIVE */
-
-        @media (max-width: 600px) {
-
-            .container {
-                padding: 15px;
-            }
-
-            .card {
-                padding: 40px 17px;
-                border-radius: 23px;
-            }
-
-            .profile-wrapper {
-                width: 125px;
-                height: 125px;
-            }
-
-            h1 {
-                font-size: 42px;
-                letter-spacing: 4px;
-            }
-
-            .title {
-                font-size: 15px;
-            }
-
-            .bio {
-                font-size: 14px;
-            }
-
-            .contact-heading {
-                font-size: 14px;
-                letter-spacing: 3px;
-            }
-
-            .contacts {
-                gap: 11px;
-            }
-
-            .contact {
-                min-height: 62px;
-                padding: 10px 5px;
-                gap: 7px;
-                font-size: 12px;
-            }
-
-            .contact svg {
-                width: 23px;
-                height: 23px;
-            }
-
-            .email {
-                width: calc(50% - 6px);
-            }
-
-            .loader-name {
-                font-size: 40px;
-            }
-
-            .hud {
-                width: 170px;
-                height: 170px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020604">
+<title>FARHAN | Cyber Security Specialist</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Arial,sans-serif;background:#020604;color:white;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(0,255,173,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,173,.025) 1px,transparent 1px);background-size:40px 40px}
+#loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(0,255,173,.09),transparent 55%),#020604;transition:opacity .7s,visibility .7s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{width:100%;max-width:420px;padding:25px;text-align:center}
+.hud{width:205px;height:205px;position:relative;margin:0 auto 25px;display:flex;justify-content:center;align-items:center}
+.hud-ring{position:absolute;border-radius:50%;border:3px solid transparent}
+.ring1{inset:0;border-top-color:#00ffad;border-bottom-color:#00ffad;animation:rotate 2s linear infinite}
+.ring2{inset:15px;border-left-color:#00ffad;border-right-color:#00ffad;animation:rotateReverse 3s linear infinite}
+.ring3{inset:30px;border-top-color:#00ffad;border-bottom-color:#00ffad;animation:rotate 4s linear infinite}
+.shield{font-size:75px;color:#00ffad;text-shadow:0 0 30px #00ffad;animation:shieldGlow 1.5s infinite alternate}
+.loader-name{font-size:48px;font-weight:900;letter-spacing:7px;margin-bottom:8px}
+.loader-title{color:#00ffad;font-size:16px;font-weight:bold;letter-spacing:1.5px;margin-bottom:30px}
+.loading-text{color:#00ffad;font-size:18px;font-weight:bold;margin-bottom:15px}
+.progress-box{height:15px;padding:2px;border:1px solid #00ffad;border-radius:20px;overflow:hidden}
+.progress-bar{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#008f70,#00ffad,#baffea);animation:progress 3s linear forwards}
+.loader-message{color:#8a9b93;font-size:12px;margin-top:20px;letter-spacing:1px}
+.container{width:100%;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:25px 15px;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.container.show{opacity:1;transform:translateY(0)}
+.card{width:100%;max-width:780px;text-align:center;padding:50px 35px;border-radius:28px;background:rgba(5,13,9,.86);border:1px solid rgba(0,255,173,.35);box-shadow:0 0 60px rgba(0,255,173,.08),inset 0 0 35px rgba(0,255,173,.025);backdrop-filter:blur(20px)}
+.profile-wrapper{width:155px;height:155px;padding:5px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#00ffad,#008f70,#00ffad);box-shadow:0 0 25px rgba(0,255,173,.4);animation:profileGlow 3s infinite alternate}
+.profile{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #04100a;display:block}
+h1{font-size:clamp(40px,8vw,65px);font-weight:900;letter-spacing:6px;margin-bottom:8px}
+.title{color:#00ffad;font-size:21px;font-weight:bold;letter-spacing:1.5px;margin-bottom:20px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(0,255,173,.45);border-radius:30px;background:rgba(0,255,173,.05);color:#dce6e1;font-size:13px;margin-bottom:25px}
+.dot{width:9px;height:9px;background:#00ffad;border-radius:50%;box-shadow:0 0 12px #00ffad;animation:pulse 1.5s infinite}
+.bio{max-width:570px;margin:0 auto 35px;color:#b4c1ba;font-size:16px;line-height:1.8}
+.contact-heading{display:flex;align-items:center;gap:15px;margin-bottom:25px;color:#00ffad;font-size:17px;font-weight:bold;letter-spacing:4px}
+.contact-heading::before,.contact-heading::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#00ffad)}
+.contact-heading::after{transform:rotate(180deg)}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:540px;margin:0 auto}
+.contact{min-height:70px;padding:12px;border-radius:16px;display:flex;justify-content:center;align-items:center;gap:12px;color:white;text-decoration:none;font-size:15px;font-weight:bold;background:rgba(255,255,255,.025);border:2px solid var(--accent);box-shadow:0 0 12px var(--glow);transition:.3s}
+.contact svg{width:29px;height:29px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact:hover{transform:translateY(-5px) scale(1.02);background:var(--glow);box-shadow:0 0 20px var(--accent),0 0 35px var(--glow)}
+.whatsapp{--accent:#00ff72;--glow:rgba(0,255,114,.15);color:#00ff72}
+.instagram{--accent:#ff45bd;--glow:rgba(255,69,189,.15);color:#ff69c7}
+.facebook{--accent:#168bff;--glow:rgba(22,139,255,.15);color:#369cff}
+.telegram{--accent:#00c9ee;--glow:rgba(0,201,238,.15);color:#00d9ff}
+.email{--accent:#ff3030;--glow:rgba(255,48,48,.18);color:#ff4545;grid-column:1/-1;width:calc(50% - 8px);justify-self:center}
+.video-section{margin-top:42px;padding-top:30px;border-top:1px solid rgba(0,255,173,.25);text-align:left}
+.video-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:#00ffad;font-size:20px;letter-spacing:3px}
+.video-heading::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#00ffad,transparent)}
+.video-intro{color:#9aaba2;font-size:14px;line-height:1.7;margin-bottom:18px}
+.video-card{padding:12px;border:1px solid rgba(0,255,173,.25);border-radius:15px;background:rgba(0,255,173,.035);box-shadow:0 0 18px rgba(0,255,173,.045)}
+.solution-video{display:block;width:100%;max-height:420px;aspect-ratio:16/9;border-radius:11px;background:#000;object-fit:contain}
+.video-title{margin:13px 2px 6px;color:#eafff6;font-size:16px;font-weight:700;line-height:1.4}
+.video-description{margin:0 2px 3px;color:#9aaba2;font-size:13px;line-height:1.65}
+footer{margin-top:32px;color:#819188;font-size:12px;letter-spacing:1px}
+@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes rotateReverse{from{transform:rotate(360deg)}to{transform:rotate(0)}}
+@keyframes progress{from{width:0}to{width:100%}}
+@keyframes shieldGlow{from{text-shadow:0 0 10px #00ffad;opacity:.7}to{text-shadow:0 0 35px #00ffad;opacity:1}}
+@keyframes profileGlow{from{box-shadow:0 0 20px rgba(0,255,173,.25)}to{box-shadow:0 0 35px rgba(0,255,173,.5),0 0 70px rgba(0,255,173,.12)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:600px){
+.container{padding:15px}
+.card{padding:40px 17px;border-radius:23px}
+.profile-wrapper{width:125px;height:125px}
+h1{font-size:42px;letter-spacing:4px}
+.title{font-size:15px}
+.bio{font-size:14px}
+.contact-heading{font-size:14px;letter-spacing:3px}
+.contacts{gap:11px}
+.contact{min-height:62px;padding:10px 5px;gap:7px;font-size:12px}
+.contact svg{width:23px;height:23px}
+.email{width:calc(50% - 6px)}
+.loader-name{font-size:40px}
+.hud{width:170px;height:170px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
-
 <body>
-
-    <!-- CYBER HUD LOADER -->
-
-    <div id="loader">
-
-        <div class="loader-content">
-
-            <div class="hud">
-
-                <div class="hud-ring ring1"></div>
-                <div class="hud-ring ring2"></div>
-                <div class="hud-ring ring3"></div>
-
-                <div class="shield">⛨</div>
-
-            </div>
-
-            <div class="loader-name">FARHAN</div>
-
-            <div class="loader-title">
-                Cyber Security Specialist
-            </div>
-
-            <div class="loading-text">
-                Loading...
-            </div>
-
-            <div class="progress-box">
-                <div class="progress-bar"></div>
-            </div>
-
-            <div class="loader-message">
-                Initializing Secure Connection...
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- MAIN WEBSITE -->
-
-    <main class="container" id="mainContent">
-
-        <section class="card">
-
-            <div class="profile-wrapper">
-
-                <img
-                    src="profile.png"
-                    alt="FARHAN Profile Picture"
-                    class="profile"
-                >
-
-            </div>
-
-            <h1>FARHAN</h1>
-
-            <div class="title">
-                Cyber Security Specialist
-            </div>
-
-            <div class="status">
-
-                <span class="dot"></span>
-
-                Focused on Digital Security
-
-            </div>
-
-            <p class="bio">
-                I am a Cyber Security Specialist passionate about protecting
-                digital systems and helping organizations stay secure.
-            </p>
-
-            <div class="contact-heading">
-                CONTACT ME
-            </div>
-
-            <div class="contacts">
-
-                <!-- WHATSAPP -->
-
-                <a
-                    class="contact whatsapp"
-                    href="https://wa.me/8801648490740"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp"
-                >
-
-                    <svg viewBox="0 0 24 24">
-                        <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.3A8.5 8.5 0 1 1 20 11.5Z"/>
-                        <path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5l1.2-1.2 2 1c-.3 1.4-1.4 2-2.7 1.8-3.4-.6-6.1-3.3-6.7-6.7-.2-1.3.4-2.4 1.8-2.7l1 2Z"/>
-                    </svg>
-
-                    WhatsApp
-
-                </a>
-
-                <!-- INSTAGRAM -->
-
-                <a
-                    class="contact instagram"
-                    href="https://instagram.com/farhan_jts"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                >
-
-                    <svg viewBox="0 0 24 24">
-                        <rect x="3" y="3" width="18" height="18" rx="5"/>
-                        <circle cx="12" cy="12" r="4"/>
-                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                    </svg>
-
-                    Instagram
-
-                </a>
-
-                <!-- FACEBOOK -->
-
-                <a
-                    class="contact facebook"
-                    href="https://facebook.com/Farhan.Jts.Official"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                >
-
-                    <svg viewBox="0 0 24 24">
-                        <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5C17.3 1.4 16.3 1.3 15 1.3c-3.3 0-5.5 2-5.5 5.6V9H6v4h3.5v8Z"/>
-                    </svg>
-
-                    Facebook
-
-                </a>
-
-                <!-- TELEGRAM -->
-
-                <a
-                    class="contact telegram"
-                    href="https://t.me/Farhan_Jts"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Telegram"
-                >
-
-                    <svg viewBox="0 0 24 24">
-                        <path d="m21.5 3-3.2 17.1c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.1.6l.4-5.1L17.7 7c.4-.4-.1-.6-.6-.3L6.4 13.5l-4.8-1.5c-1-.3-1-1 .2-1.5L20 3.2c.9-.3 1.7.2 1.5-.2Z"/>
-                    </svg>
-
-                    Telegram
-
-                </a>
-
-                <!-- EMAIL: RED -->
-
-                <a
-                    class="contact email"
-                    href="mailto:farhanjts30@gmail.com"
-                    aria-label="Email"
-                >
-
-                    <svg viewBox="0 0 24 24">
-                        <rect x="2" y="4" width="20" height="16" rx="2"/>
-                        <path d="m3 6 9 7 9-7"/>
-                    </svg>
-
-                    Email
-
-                </a>
-
-            </div>
-
-            <footer>
-                © 2026 FARHAN. All rights reserved.
-            </footer>
-
-        </section>
-
-    </main>
-
-
-    <!-- LOADING SCRIPT -->
-
-    <script>
-
-        window.addEventListener("load", function () {
-
-            const loader = document.getElementById("loader");
-            const mainContent = document.getElementById("mainContent");
-
-            setTimeout(function () {
-
-                loader.classList.add("hide");
-
-                mainContent.classList.add("show");
-
-                setTimeout(function () {
-                    loader.style.display = "none";
-                }, 750);
-
-            }, 3000);
-
-        });
-
-    </script>
-
+<div id="loader">
+<div class="loader-content">
+<div class="hud">
+<div class="hud-ring ring1"></div>
+<div class="hud-ring ring2"></div>
+<div class="hud-ring ring3"></div>
+<div class="shield">⛨</div>
+</div>
+<div class="loader-name">FARHAN</div>
+<div class="loader-title">Cyber Security Specialist</div>
+<div class="loading-text">Loading...</div>
+<div class="progress-box"><div class="progress-bar"></div></div>
+<div class="loader-message">Initializing Secure Connection...</div>
+</div>
+</div>
+<main class="container" id="mainContent">
+<section class="card">
+<div class="profile-wrapper">
+<img src="profile.png" alt="FARHAN Profile Picture" class="profile">
+</div>
+<h1>FARHAN</h1>
+<div class="title">Cyber Security Specialist</div>
+<div class="status"><span class="dot"></span>Focused on Digital Security</div>
+<p class="bio">I am a Cyber Security Specialist passionate about protecting digital systems and helping organizations stay secure.</p>
+<div class="contact-heading">CONTACT ME</div>
+<div class="contacts">
+<a class="contact whatsapp" href="https://wa.me/8801648490740" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.3A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5l1.2-1.2 2 1c-.3 1.4-1.4 2-2.7 1.8-3.4-.6-6.1-3.3-6.7-6.7-.2-1.3.4-2.4 1.8-2.7l1 2Z"/></svg>
+WhatsApp
+</a>
+<a class="contact instagram" href="https://instagram.com/farhan_jts" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+Instagram
+</a>
+<a class="contact facebook" href="https://facebook.com/Farhan.Jts.Official" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+<svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5C17.3 1.4 16.3 1.3 15 1.3c-3.3 0-5.5 2-5.5 5.6V9H6v4h3.5v8Z"/></svg>
+Facebook
+</a>
+<a class="contact telegram" href="https://t.me/Farhan_Jts" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+<svg viewBox="0 0 24 24"><path d="m21.5 3-3.2 17.1c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.1.6l.4-5.1L17.7 7c.4-.4-.1-.6-.6-.3L6.4 13.5l-4.8-1.5c-1-.3-1-1 .2-1.5L20 3.2c.9-.3 1.7.2 1.5-.2Z"/></svg>
+Telegram
+</a>
+<a class="contact email" href="mailto:farhanjts30@gmail.com" aria-label="Email">
+<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+Email
+</a>
+</div>
+<section class="video-section" aria-labelledby="videoSectionTitle">
+<h2 class="video-heading" id="videoSectionTitle">MY SERVICES</h2>
+<p class="video-intro">Explore my services and watch videos that demonstrate my work and provide helpful guidance.</p>
+<div class="video-card">
+<video class="solution-video" controls playsinline preload="metadata">
+<source src="videos/service.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<h3 class="video-title">Service Video Title</h3>
+<p class="video-description">Add a short description of this service and what viewers will learn from the video.</p>
+</div>
+</section>
+<footer>© 2026 FARHAN. All rights reserved.</footer>
+</section>
+</main>
+<script>
+window.addEventListener("load",function(){
+const loader=document.getElementById("loader");
+const mainContent=document.getElementById("mainContent");
+setTimeout(function(){
+loader.classList.add("hide");
+mainContent.classList.add("show");
+setTimeout(function(){loader.style.display="none"},750);
+},3000);
+});
+</script>
 </body>
 </html>
